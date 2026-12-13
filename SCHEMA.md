@@ -1,41 +1,44 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — SCHEMA.md
-Purpose : The data model — the tables/types/collections, their DDL, and the
-          invariants that keep the data correct. The authoritative description
-          of "what shape the data is."
-Audience: Anyone touching the datastore or the types that mirror it (human or
-          agent). Prevents drift between code and data.
-Update  : With every migration / schema change. Keep it in lockstep with the
-          actual DB — a wrong SCHEMA.md is worse than none.
-Belongs : Entity list, DDL (or link to migrations), relationships, constraints,
-          indexes, and the load-bearing invariants (uniqueness, ordering,
-          state machines) that the app relies on.
-NOT here: How components use the data (→ ARCHITECTURE.md). This is the model,
-          not the behavior.
-Applies : Any project with a datastore. Delete this file if there isn't one.
-Delete this comment block once SCHEMA holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
+# SCHEMA — Workbench
 
-# SCHEMA — <Project Name>
+Everything lives in one file: `site/projects.json`.
 
-## Entities
+## Top level
 
-| Entity | Represents | Key fields |
-|--------|------------|------------|
-| <table/type> | <what it models> | <pk, important cols> |
+| Key | Type | Meaning |
+|-----|------|---------|
+| `site` | object | `name`, `owner`, `location`, `year`, and `links` (each `{ label, kind, href }`) for the contact section |
+| `projects` | array | The projects, **in display order**. Position sets the number (No. 01, 02…) and the "next project" link |
+| `log` | array | Recent changes, newest first: `{ date: "YYYY-MM-DD", title, text }` |
 
-## DDL / migrations
+## Project
 
-<Inline the DDL, or link to the migrations directory. Keep migrations ordered
-and append-only.>
+| Field | Required | Meaning |
+|-------|----------|---------|
+| `slug` | yes | URL name: lowercase letters, digits and hyphens. Themed pages publish at `projects/<slug>/` |
+| `title` | yes | Display name |
+| `type` | yes | Short kind, e.g. "Hardware", "AI agent" |
+| `stage` | yes | One of `Concept`, `Prototype`, `Build`, `Shipped` |
+| `summary` | yes | One or two sentences |
+| `rev` | no | Version or revision shown in the Workbench bar |
+| `thumb` | no | Picture for the hover preview and the standard page, relative to the site root |
+| `accent` | no | Any CSS color; the line on the preview card and the marker in the Page column |
+| `themeName` | no | One line describing the project's theme |
+| `swatches` | no | Up to ~4 CSS colors shown in the preview |
+| `page` | no | Present only for a themed page (below). Without it, the project uses `project.html?p=<slug>` |
+| `writeup` | no | For standard pages: `{ problem, approach, status }`, each a paragraph |
 
-## Relationships & constraints
+## Themed page (`page`)
 
-<Foreign keys, uniqueness, checks. What the database enforces vs. what the app
-enforces.>
+| Field | Meaning |
+|-------|---------|
+| `kind` | Always `"themed"` |
+| `repo` | `owner/name` on GitHub |
+| `entry` | The page file in that repo, e.g. `overview.html`. Published as `projects/<slug>/index.html` |
+| `include` | Folders or files the page refers to by relative path, copied beside it (e.g. `["overview"]`) |
 
-## Invariants (the rules that must always hold)
+## Invariants
 
-- <e.g. "a card has exactly one owner while claimed"; "seq is unique per project">
+- Slugs are unique and match `[a-z0-9][a-z0-9-]*`; the build refuses anything else.
+- `include` paths must stay inside the project repo; the build refuses paths that escape it.
+- A themed page's relative links keep working because `entry` and `include` keep their relative positions.
+- A thumbnail that comes from a themed project's repo must be under one of its `include` folders (e.g. `projects/scoreboard-ticker/overview/app/scoreboard.jpg`).

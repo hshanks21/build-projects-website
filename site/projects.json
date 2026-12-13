@@ -1,0 +1,83 @@
+{
+  "site": {
+    "name": "Workbench",
+    "owner": "Harvey Shanks",
+    "location": "Michigan, US",
+    "year": 2026,
+    "links": [
+      { "label": "[YOUR EMAIL]", "kind": "Email", "href": "mailto:you@example.com" },
+      { "label": "github.com/hshanks21", "kind": "Code", "href": "https://github.com/hshanks21" },
+      { "label": "[LINKEDIN]", "kind": "Profile", "href": "#contact" }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "scribe",
+      "title": "Scribe",
+      "type": "AI agent",
+      "stage": "Build",
+      "summary": "Meeting agent that joins calls, takes notes and files them where the team works."
+    },
+    {
+      "slug": "hermes",
+      "title": "Hermes",
+      "type": "Agent platform",
+      "stage": "Build",
+      "summary": "A group of internal assistants, each with its own memory and job."
+    },
+    {
+      "slug": "scoreboard-ticker",
+      "title": "Scoreboard and Ticker",
+      "type": "Hardware",
+      "stage": "Build",
+      "rev": "v0.21.0",
+      "summary": "A scoreboard on the wall, run from a phone: six LED panels, a home server that draws every pixel, and a web app.",
+      "accent": "oklch(0.8 0.15 62)",
+      "themeName": "Own theme — violet-black, LED amber",
+      "swatches": ["oklch(0.125 0.027 290)", "oklch(0.8 0.15 62)", "oklch(0.8 0.13 155)", "oklch(0.72 0.15 12)"],
+      "thumb": "projects/scoreboard-ticker/overview/app/scoreboard.jpg",
+      "page": {
+        "kind": "themed",
+        "repo": "hshanks21/scoreboard-ticker",
+        "entry": "overview.html",
+        "include": ["overview"]
+      }
+    },
+    {
+      "slug": "carbox-launcher",
+      "title": "CarBox launcher",
+      "type": "Android",
+      "stage": "Prototype",
+      "summary": "A custom Android launcher for the display in an F-150 Lightning."
+    },
+    {
+      "slug": "arcade-cabinet",
+      "title": "Arcade cabinet",
+      "type": "Woodworking",
+      "stage": "Concept",
+      "rev": "3",
+      "summary": "A full-size arcade cabinet in walnut with cream trim, a trackball and two-player controls.",
+      "thumb": "assets/img/arcade-build-v3.jpg"
+    },
+    {
+      "slug": "compeete",
+      "title": "Compeete",
+      "type": "SaaS",
+      "stage": "Concept",
+      "summary": "Competitive pricing intelligence for RV dealerships."
+    },
+    {
+      "slug": "asset-tracker",
+      "title": "Asset tracker",
+      "type": "Web app",
+      "stage": "Shipped",
+      "summary": "Asset management with expiration tracking and reminders."
+    }
+  ],
+  "log": [
+    { "date": "2026-12-13", "title": "Workbench site, first build", "text": "Home page, shared Workbench bar, and the scoreboard's own page pulled in at build time." },
+    { "date": "2026-12-04", "title": "The mark is locked", "text": "A brain in two halves with an H hidden in it. The same mark goes on the site and, as a hot brand, on the wood." },
+    { "date": "2026-12-03", "title": "Arcade cabinet, rev 3", "text": "Third pass at the cabinet design: walnut body, cream trim and mid-century legs." },
+    { "date": "2026-11-22", "title": "First look at the launcher", "text": "The CarBox launcher runs in the emulator. Layout only, no real data yet." }
+  ]
+}
