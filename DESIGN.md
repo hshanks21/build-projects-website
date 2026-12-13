@@ -1,48 +1,39 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — DESIGN.md
-Purpose : The UI/UX specification and design tokens. The single source of truth
-          for how the product looks and feels — so implementation stays
-          consistent and on-brand.
-Audience: Anyone building UI (human or agent). Prevents ad-hoc, drifting styles.
-Update  : When tokens, components, or interaction patterns change; when a new
-          screen/flow is specified.
-Belongs : Design tokens (color, spacing, type scale, radius, motion), component
-          specs, layout/interaction patterns, accessibility rules, and any hard
-          design rules ("do / don't").
-NOT here: Component code, architecture. This is the spec the code implements.
-Applies : Any project with a UI. Delete this file if there's no interface.
-Delete this comment block once DESIGN holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
+# DESIGN — Workbench
 
-# DESIGN — <Project Name>
+The hub is calm and editorial so each project's own page can have the personality. Two alternating grounds, thin rules, framed by two vertical rails, small monospace labels, light-weight headlines.
 
-## Design tokens
+## Tokens
 
-```
---color-…      #……      /* semantic names, not raw hues */
---space-…      …px
---radius-…     …px
---font-…       …
---motion-…     …ms cubic-bezier(…)
-```
+| Token | Value | Use |
+|-------|-------|-----|
+| navy | `#141A26` | Dark sections, the Workbench bar |
+| paper | `#EDEFF3` | Light sections |
+| ink | `#12161F` | Text on paper |
+| on-navy | `#E6E9EF` / strong `#F4F6F9` | Text on navy |
+| mute | `#5D6575` on paper, `#8C95A6` on navy | Labels, captions |
+| rules | `#D5D9E1` on paper, `rgba(255,255,255,.1)` on navy | Hairlines, the side rails |
 
-## Components
+All tokens are in `site/assets/css/workbench.css`.
 
-| Component | Spec |
-|-----------|------|
-| <Button>  | <states, sizes, tokens used> |
+## Type
 
-## Interaction & layout patterns
+- **Inter** 300–500 for headlines and body. Headlines are weight 400 with −0.02em tracking.
+- **JetBrains Mono** 11px, uppercase, 0.08em tracking, for labels, numbers and navigation.
 
-<Navigation, spacing rhythm, responsive behavior, motion.>
+## Layout rules
 
-## Accessibility
+- Each section opens with a label line (square bullet, name, "02 / 05"), then the headline on the left and a short paragraph on the right.
+- Content sits in ruled cells; the page is framed by two vertical rails at 1440px max width.
+- Big numbers are light weight with a small unit beside them.
 
-<Focus states, contrast, keyboard nav, reduced-motion.>
+## Do / don't
 
-## Hard rules (do / don't)
+- **Do** use solid colors only. **No gradients** anywhere (accent lines, badges, backgrounds).
+- **Do** mark a box with a full-width line across its top. **Don't** use thick left-border accent bars on cards or callouts.
+- **Don't** add colored status badges or glowing dots; stage is plain monospace text.
+- **Don't** restyle themed project pages. The Workbench bar is the only thing added to them.
+- Touch targets are at least 44px; text meets 4.5:1 contrast.
 
-- **Do:** <e.g. flat tokened surfaces, subtle borders>
-- **Don't:** <e.g. no decorative AI gradients as default>
+## The mark
+
+A brain in two halves drawn as lines, with an H hidden in it (rev E2, locked December 4, 2026). Three drawings for three size ranges: main (48px+), small (24–48px), favicon (under 24px). Files and rules: [brand/README.md](./brand/README.md).

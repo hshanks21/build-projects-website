@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/workbench.css">
+</head>
+<body>
+<!-- Standard Workbench page for projects that don't have a themed page yet.
+     Content comes from the project's entry in projects.json (?p=<slug>). -->
+<main id="page" class="frame"></main>
+<script>
+(function () {
+  'use strict';
+  var slug = new URLSearchParams(location.search).get('p') || '';
+  var bar = document.createElement('script');
+  bar.src = 'assets/js/workbench-bar.js';
+  bar.dataset.project = slug;
+  document.body.appendChild(bar);
+
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var page = document.getElementById('page');
+  fetch('projects.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (data) {
+    var list = data.projects || [];
+    var i = list.findIndex(function (p) { return p.slug === slug; });
+    var p = list[i];
+    if (!p) { page.innerHTML = '<div class="head"><h1>Project not found.</h1><p><a href="./#index">Back to the index</a></p></div>'; return; }
+    document.title = p.title;
+    var specs = [['Type', p.type], ['Stage', p.stage], ['Rev', p.rev || '—'], ['Page', 'Standard Workbench page']];
+    var w = p.writeup || {};
+    var parts = [['Problem', w.problem], ['Approach', w.approach], ['Where it stands', w.status]].filter(function (x) { return x[1]; });
+    page.innerHTML =
+      '<div class="head"><div class="meta mono"><span class="bullet">No. ' + String(i + 1).padStart(2, '0') + '</span><span>' + esc(p.stage) + '</span></div>' +
+      '<h1>' + esc(p.title) + '</h1><p>' + esc(p.summary) + '</p></div>' +
+      (p.thumb ? '<figure class="hero-fig" style="border-top: 1px solid var(--rule-dark)"><img src="' + esc(p.thumb) + '" alt="' + esc(p.title) + '"></figure>' : '') +
+      '<div class="stats">' + specs.map(function (s) { return '<div class="stat"><div class="mono" style="color: var(--on-navy-mute)">' + esc(s[0]) + '</div><div class="num"><b style="font-size: 32px">' + esc(s[1]) + '</b></div></div>'; }).join('') + '</div>' +
+      '<div class="detail" style="border-top: 0">' + (parts.length ? parts.map(function (x) { return '<div><div class="mono" style="color: var(--on-navy-mute)">' + esc(x[0]) + '</div><p>' + esc(x[1]) + '</p></div>'; }).join('') :
+        '<div><div class="mono" style="color: var(--on-navy-mute)">Write-up</div><p>Coming soon. Add a "writeup" with problem, approach and status to this project in projects.json, or give it a themed page of its own.</p></div>') + '</div>' +
+      '<div style="height: 96px"></div>';
+  }).catch(function () { page.innerHTML = '<div class="head"><h1>Could not load this project.</h1></div>'; });
+})();
+</script>
+</body>
+</html>

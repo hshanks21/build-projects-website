@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench — projects and concepts by Harvey Shanks</title>
+<meta name="description" content="Projects, concepts and the things I build after hours: agents, hardware, apps and woodworking.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/workbench.css">
+</head>
+<body>
+
+<section id="top">
+<div class="frame">
+<div class="topbar">
+<a class="brand" href="#top" aria-label="Workbench, home">
+<img src="assets/mark/workbench-mark-small-white.svg" width="28" height="28" alt="">Workbench
+</a>
+<nav class="mono" aria-label="Sections"><a href="#index">Index</a><a href="#stages">Stages</a><a href="#log">Log</a><a href="#contact">Contact</a></nav>
+</div>
+<figure class="hero-fig">
+<img src="assets/img/arcade-build-v3.jpg" width="2576" height="1438" alt="Arcade cabinet build, revision 3: walnut cabinet with cream trim, black side art and tapered legs, shown from the front left and front right">
+<figcaption class="mono"><span>Fig. 01 — Arcade cabinet, rev 3, two views</span><span>Concept render</span></figcaption>
+</figure>
+<div class="head">
+<div class="meta mono"><span class="bullet">Overview</span><span>01 / 05</span></div>
+<h1>Projects, concepts and the things I build after hours.</h1>
+<p>I work in enterprise infrastructure and AI. This is where the side work lives: agents, hardware, apps and ideas, each marked with how far along it really is.</p>
+</div>
+<div class="stats" id="stats"></div>
+<div style="height: 96px"></div>
+</div>
+</section>
+
+<section id="index" class="light">
+<div class="frame">
+<div class="head">
+<div class="meta mono"><span class="bullet">The index</span><span>02 / 05</span></div>
+<h2>Everything on the bench.</h2>
+<p>Every project, in one list. Projects with their own themed page open it; the rest open a standard Workbench page.</p>
+</div>
+<div class="toolbar">
+<span class="mono" id="count"></span>
+<div class="seg" role="group" aria-label="Filter by stage" id="filters"></div>
+</div>
+<div class="index">
+<div class="table">
+<div class="cols mono" aria-hidden="true"><span>No.</span><span>Project</span><span>Summary</span><span>Stage</span><span>Page</span></div>
+<div id="rows"></div>
+</div>
+<aside class="preview" aria-label="Project preview" id="preview"></aside>
+</div>
+<div style="height: 120px"></div>
+</div>
+</section>
+
+<section id="stages">
+<div class="frame">
+<div class="head">
+<div class="meta mono"><span class="bullet">How a project moves</span><span>03 / 05</span></div>
+<h2>Four stages, from sketch to shipped.</h2>
+<p>Most ideas stop at the first stage, and that is fine. Select a stage to see what it means and what is in it right now.</p>
+</div>
+<div id="stage-rows"></div>
+<div class="detail" id="stage-detail"></div>
+<div style="height: 120px"></div>
+</div>
+</section>
+
+<section id="log" class="light">
+<div class="frame">
+<div class="head">
+<div class="meta mono"><span class="bullet">Revision history</span><span>04 / 05</span></div>
+<h2>Recent changes on the bench.</h2>
+</div>
+<div id="log-rows"></div>
+<div style="height: 120px; border-top: 1px solid var(--rule-light)"></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="frame">
+<div class="head" style="align-items: flex-end; padding-bottom: 96px">
+<div class="meta mono"><span class="bullet">Contact</span><span>05 / 05</span></div>
+<h2>Have an idea worth building?</h2>
+<div class="links" id="links"></div>
+</div>
+<div class="foot">
+<div class="maker">
+<img src="assets/mark/workbench-mark-white.svg" width="72" height="72" alt="Workbench maker's mark">
+<div class="col mono"><span style="color: var(--on-navy)">Workbench</span><span>The same mark goes on every piece I build</span></div>
+</div>
+<div class="col r mono" id="owner"></div>
+</div>
+</div>
+</section>
+
+<script src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,51 +1,33 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — HANDOFF.md
-Purpose : Session-to-session continuity. The "where we left off / what's next"
-          state so any new session (human or agent) picks up cold without
-          re-deriving context. The successor to ad-hoc SESSION_NOTES.
-Audience: The next person or agent to touch this project — including future-you.
-Update  : At the END of a work session (or when you pause). Overwrite the
-          "Current state / Left off / Next" sections; append to the log.
-Belongs : What's working now, what's in progress, exactly where work stopped,
-          the immediate next step, open questions/blockers, recent decisions.
-NOT here: The long-term plan (→ ROADMAP/PLAN). This is the volatile "right now"
-          layer — it changes every session.
-Why it exists even with agent memory: this file is version-controlled and lives
-          IN the repo, so it survives across machines, profiles, tools, and
-          teammates — unlike an agent's private session memory. If your agent
-          tool auto-loads context files (e.g. .hermes.md / AGENTS.md / CLAUDE.md),
-          either name this file that way or link it from the one that is loaded,
-          so a fresh session reads it automatically.
-Delete this comment block once HANDOFF holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
-
-# HANDOFF — <Project Name>
+# HANDOFF — Workbench
 
 > The living "current state" of the project. Keep the top three sections fresh;
 > append to the log at the bottom.
 
 ## ✅ Current state (what works right now)
-- <shipped / working things, one line each>
+- Home page, standard project page and the Workbench bar, all rendered from `site/projects.json`.
+- `scripts/build.py` builds `_site/` and pulls in the scoreboard's themed page (`hshanks21/scoreboard-ticker`, `overview.html` + `overview/`).
+- Checked locally at 1440px and 390px: index, hover preview, stage filter, scoreboard page with bar, arcade standard page. No script errors.
 
 ## 🚧 In progress / where we left off
-- <what was mid-flight when the last session ended, and the EXACT stopping point —
-  file, branch, command, or step so it can be resumed cold>
+- First version is on branch `workbench-site-v1`, not yet merged.
+- Pages is not switched on yet, and the `PROJECTS_TOKEN` secret is not set.
 
 ## ➡️ Next step (the very first thing to do next session)
-- <the single most immediate action; then what follows>
+- Review the branch, merge to `main`, then: Settings → Pages → Source: GitHub Actions; add `PROJECTS_TOKEN` (read-only Contents on the project repos).
 
 ## ⚠️ Open questions / blockers
-- <decisions needed, things waiting on a human, known issues>
+- Pages on a private repo needs a paid plan (or make the repo public, or host `_site/` on Cloudflare Pages / Netlify).
+- Contact links in `projects.json` are placeholders (`[YOUR EMAIL]`, `[LINKEDIN]`).
+- Project stages and summaries other than the scoreboard are first guesses; correct them in `projects.json`.
+- Custom domain not chosen yet.
 
 ## 🧠 Recent decisions (short log)
-- YYYY-MM-DD — <decision + one-line why> 
-- YYYY-MM-DD — <decision + one-line why>
+- 2026-12-13 — Project pages stay in their own repos and are copied in at build time; the hub only adds the Workbench bar.
+- 2026-12-04 — Mark locked: rev E2 (brain in two halves with a hidden H), line-drawn so it can also be a hot brand.
 
 ---
 ## Session log (append newest on top)
-### YYYY-MM-DD — <session title>
-- Did: <what got done>
-- Left off: <where>
-- Next: <what's queued>
+### 2026-12-13 — First build of the site
+- Did: home page, standard page, Workbench bar, build script, Pages workflow, docs, mark files.
+- Left off: branch `workbench-site-v1` pushed, waiting on review.
+- Next: merge, enable Pages, add the token secret, replace placeholder contact links.
